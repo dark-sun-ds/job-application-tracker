@@ -6,6 +6,22 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   // Override default ignores of eslint-config-next.
+  {
+    extends: [
+      "eslint:recommended",
+      "plugin:react/recommended",
+      "plugin:react/jsx-runtime",
+      "plugin:react-hooks/recommended",
+      "plugin:prettier/recommended",
+      "plugin:@typescript-eslint/recommended",
+    ],
+    plugins: [
+      "prettier",
+      "jsx",
+      "boundaries",
+      "@typescript-eslint",
+    ],
+  },
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
