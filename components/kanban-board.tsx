@@ -1,7 +1,7 @@
 "use client";
 
 import column from "@/lib/models/column";
-import { Board, Column } from "@/lib/models/models.types";
+import { Board, Column, JobApplication } from "@/lib/models/models.types";
 import {
   Award,
   Calendar,
@@ -21,6 +21,7 @@ import {
 } from "./ui/dropdown-menu";
 import { Button } from "@base-ui/react";
 import CreateJobApplicationDialog from "./create-job-application-dialog";
+import JobApplicationCard from "./job-application-card";
 
 type TKanbanBoard = {
   board: Board;
@@ -56,11 +57,16 @@ function DroppableColumn({
   column,
   config,
   boardId,
+  sortedColumns,
 }: {
   column: Column;
   config: TColConfig;
   boardId: string;
+  sortedColumns: Column[];
 }) {
+  const sortedJobs =
+    column.jobApplications.sort((a, b) => a.order - b.order) || [];
+
   return (
     <Card className="min-w-[300px] flex-shrink-0 shadow-md p-0">
       <CardHeader
@@ -89,17 +95,34 @@ function DroppableColumn({
         </div>
       </CardHeader>
       <CardContent className="space-y-2 pt-4 bg-gray-50/50 min-h-[400px] rounded-b-lg">
-        <CreateJobApplicationDialog
-          columnId={column._id}
-          boardId={boardId}
-        ></CreateJobApplicationDialog>
+        {sortedJobs.map((job) => (
+          <SortableJobCard key={job._id} job={job} columns={sortedColumns} />
+        ))}
+        <CreateJobApplicationDialog columnId={column._id} boardId={boardId} />
       </CardContent>
     </Card>
   );
 }
 
+function SortableJobCard({
+  job,
+  columns,
+}: {
+  job: JobApplication;
+  columns: Column[];
+}) {
+  return (
+    <div>
+      <JobApplicationCard job={job} columns={columns} />
+    </div>
+  );
+}
+
 const KanbanBoard = ({ board, userId }: TKanbanBoard) => {
   const columns = board.columns;
+
+  const sortedColumns = columns.sort((a, b) => a.order - b.order) || [];
+
   return (
     <div>
       <div>
@@ -111,6 +134,7 @@ const KanbanBoard = ({ board, userId }: TKanbanBoard) => {
               column={col}
               config={config}
               boardId={board._id}
+              sortedColumns={sortedColumns}
             ></DroppableColumn>
           );
         })}

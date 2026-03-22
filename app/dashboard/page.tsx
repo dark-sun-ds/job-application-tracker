@@ -1,3 +1,5 @@
+"use cache"
+
 import KanbanBoard from "@/components/kanban-board";
 import { ROUTES } from "@/const/routes";
 import { getSession } from "@/lib/auth/auth";
@@ -16,6 +18,9 @@ const Dashboard = async () => {
     userId: session.user.id,
   }).populate({
     path: "columns",
+    populate: {
+      path: "jobApplications"
+    }
   });
 
   return (
