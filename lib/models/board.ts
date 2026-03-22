@@ -31,11 +31,11 @@ const BoardSchema = new Schema<IBoard>(
   },
 );
 
-// export default mongoose.models.Board ||
-//   mongoose.model<IBoard>("Board", BoardSchema);
-
-const BoardModel: Model<IBoard> =
-  (mongoose.models.Board as Model<IBoard>) ||
+export default mongoose.models.Board ||
   mongoose.model<IBoard>("Board", BoardSchema);
 
-export default BoardModel;
+// const BoardModel: Model<IBoard> =
+//   (mongoose.models.Board as Model<IBoard>) ||
+//   mongoose.model<IBoard>("Board", BoardSchema);
+
+// export default BoardModel;

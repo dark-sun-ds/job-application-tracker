@@ -23,11 +23,8 @@ export interface Column {
   jobApplications: JobApplication[];
 }
 
-export type Board =
-  | (IBoard &
-      Required<{
-        _id: Types.ObjectId;
-      }> & {
-        __v: number;
-      })
-  | null;
+export interface Board {
+  _id: string;
+  name: string;
+  columns: Column[];
+}

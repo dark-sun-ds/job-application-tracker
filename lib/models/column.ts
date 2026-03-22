@@ -38,11 +38,11 @@ const ColumnSchema = new Schema<IColumn>(
   },
 );
 
-// export default mongoose.models.Column ||
-//   mongoose.model<IColumn>("Column", ColumnSchema);
-
-const ColumnModel: Model<IColumn> =
-  (mongoose.models.Column as Model<IColumn>) ||
+export default mongoose.models.Column ||
   mongoose.model<IColumn>("Column", ColumnSchema);
 
-export default ColumnModel;
+// const ColumnModel: Model<IColumn> =
+//   (mongoose.models.Column as Model<IColumn>) ||
+//   mongoose.model<IColumn>("Column", ColumnSchema);
+
+// export default ColumnModel;

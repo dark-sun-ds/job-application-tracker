@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import Button from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 const ImageTabs = () => {
-  const [activeTabs, setActiveTabs] = useState('organize')
+  const [activeTabs, setActiveTabs] = useState("organize");
 
   return (
     <section className="border-t bg-white py-16 border-gray-200">

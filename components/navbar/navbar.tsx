@@ -1,6 +1,6 @@
 import { Briefcase } from "lucide-react";
 import Link from "next/link";
-import Button from "../ui/button";
+import { Button } from "../ui/button";
 import { getSession } from "@/lib/auth/auth";
 import {
   DropdownMenu,

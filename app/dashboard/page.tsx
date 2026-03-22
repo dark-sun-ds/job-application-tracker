@@ -14,24 +14,9 @@ const Dashboard = async () => {
 
   const board = await Board.findOne({
     userId: session.user.id,
-  }).lean();
-
-  const columns = await Promise.all(
-    board
-      ? board.columns.map(async (col) => {
-          const id = col.toString();
-          return await Column.findOne({
-            boardId: board._id,
-          }).lean();
-        })
-      : [],
-  );
-
-  const fullBoard = {
-    ...board,
-    columns
-  };
-  console.log({ fullBoard });
+  }).populate({
+    path: "columns",
+  });
 
   return (
     board && (
@@ -41,7 +26,10 @@ const Dashboard = async () => {
             <h1 className="text-3xl font-bold text-black">{board.name}</h1>
             <p className="text-gray-600">Track your job application</p>
           </div>
-          <KanbanBoard board={board} userId={session.user.id} />
+          <KanbanBoard
+            board={JSON.parse(JSON.stringify(board))}
+            userId={session.user.id}
+          />
         </div>
       </div>
     )
