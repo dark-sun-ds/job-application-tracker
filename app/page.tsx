@@ -1,4 +1,5 @@
-import Button from "@/components/ui/button";
+
+import { Button } from "@/components/ui/button";
 import ImageTabs from "@/components/ui/image-tabs";
 import { ROUTES } from "@/const/routes";
 import { ArrowRight, Briefcase, CheckCircle2, TrendingUp } from "lucide-react";

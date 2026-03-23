@@ -1,13 +1,11 @@
 "use client";
 
-import column from "@/lib/models/column";
-import { Board, Column, JobApplication } from "@/lib/models/models.types";
+import { IBoard, IColumn, IJobApplication } from "@/lib/models/models.types";
 import {
   Award,
   Calendar,
   CheckCircle2,
   Mic,
-  MoreHorizontal,
   MoreVertical,
   Trash2,
   XCircle,
@@ -24,7 +22,7 @@ import CreateJobApplicationDialog from "./create-job-application-dialog";
 import JobApplicationCard from "./job-application-card";
 
 type TKanbanBoard = {
-  board: Board;
+  board: IBoard;
   userId: string;
 };
 
@@ -59,10 +57,10 @@ function DroppableColumn({
   boardId,
   sortedColumns,
 }: {
-  column: Column;
+  column: IColumn;
   config: TColConfig;
   boardId: string;
-  sortedColumns: Column[];
+  sortedColumns: IColumn[];
 }) {
   const sortedJobs =
     column.jobApplications.sort((a, b) => a.order - b.order) || [];
@@ -108,8 +106,8 @@ function SortableJobCard({
   job,
   columns,
 }: {
-  job: JobApplication;
-  columns: Column[];
+  job: IJobApplication;
+  columns: IColumn[];
 }) {
   return (
     <div>

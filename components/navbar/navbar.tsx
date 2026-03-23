@@ -14,7 +14,7 @@ import { Avatar, AvatarFallback } from "../ui/avatar";
 import DropdownSignOutBtn from "../ui/dropdown-sign-out-btn";
 import { ROUTES } from "@/const/routes";
 
-async function Navbar() {
+async function NavbarComponent() {
   const session = await getSession();
   return (
     <nav className="border-b border-gray-200 bg-white">
@@ -33,9 +33,7 @@ async function Navbar() {
                 href={ROUTES.DASHBOARD}
                 className="ml-4 text-lg font-medium text-primary hover:text-mist-700"
               >
-                <Button variant="primary" className="text-m">
-                  Dashboard
-                </Button>
+                <Button>Dashboard</Button>
               </Link>
               <DropdownMenu>
                 <DropdownMenuTrigger>
@@ -74,9 +72,7 @@ async function Navbar() {
                 href={ROUTES.SIGN_UP}
                 className="ml-4 text-lg font-medium text-primary hover:text-mist-700"
               >
-                <Button variant="primary" className="text-m">
-                  Sign Up
-                </Button>
+                <Button className="text-m">Sign Up</Button>
               </Link>
             </>
           )}
@@ -86,4 +82,4 @@ async function Navbar() {
   );
 }
 
-export default Navbar;
+export default NavbarComponent;

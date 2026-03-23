@@ -1,6 +1,6 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 
-export interface IBoard extends Document {
+export interface IBoardDoc extends Document {
   name: string;
   userId: string;
   columns: mongoose.Types.ObjectId[];
@@ -8,7 +8,7 @@ export interface IBoard extends Document {
   updatedAt: Date;
 }
 
-const BoardSchema = new Schema<IBoard>(
+const BoardSchema = new Schema<IBoardDoc>(
   {
     name: {
       type: String,
@@ -32,7 +32,7 @@ const BoardSchema = new Schema<IBoard>(
 );
 
 export default mongoose.models.Board ||
-  mongoose.model<IBoard>("Board", BoardSchema);
+  mongoose.model<IBoardDoc>("Board", BoardSchema);
 
 // const BoardModel: Model<IBoard> =
 //   (mongoose.models.Board as Model<IBoard>) ||

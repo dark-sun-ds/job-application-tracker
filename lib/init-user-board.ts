@@ -1,9 +1,5 @@
-import { Columns } from "lucide-react";
 import connectDB from "./db";
 import { Board, Column } from "./models";
-import { IColumn } from "./models/column";
-import jobApplication from "./models/job-application";
-import { IBoard } from "./models/board";
 
 const DEFAULT_COLUMNS = [
   { name: "Wish List", order: 0 },

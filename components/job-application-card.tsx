@@ -1,5 +1,4 @@
-import { Column, JobApplication } from "@/lib/models/models.types";
-import React from "react";
+import { IColumn, IJobApplication } from "@/lib/models/models.types";
 import { Card, CardContent } from "./ui/card";
 import { Edit2, ExternalLink, MoreVertical, Trash2 } from "lucide-react";
 import {
@@ -11,8 +10,8 @@ import {
 import { Button } from "./ui/button";
 
 type JobApplicationProps = {
-  job: JobApplication;
-  columns: Column[];
+  job: IJobApplication;
+  columns: IColumn[];
 };
 
 const JobApplicationCard = ({ job, columns }: JobApplicationProps) => {

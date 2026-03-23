@@ -1,7 +1,5 @@
-import { Types } from "mongoose";
-import { IBoard } from "./board";
 
-export interface JobApplication {
+export interface IJobApplication {
   _id: string;
   company: string;
   position: string;
@@ -16,15 +14,15 @@ export interface JobApplication {
   description?: string;
 }
 
-export interface Column {
+export interface IColumn {
   _id: string;
   name: string;
   order: number;
-  jobApplications: JobApplication[];
+  jobApplications: IJobApplication[];
 }
 
-export interface Board {
+export interface IBoard {
   _id: string;
   name: string;
-  columns: Column[];
+  columns: IColumn[];
 }

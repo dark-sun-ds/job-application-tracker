@@ -1,6 +1,6 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 
-export interface IColumn extends Document {
+export interface IColumnDoc extends Document {
   name: string;
   boardId: mongoose.Types.ObjectId;
   order: number;
@@ -9,7 +9,7 @@ export interface IColumn extends Document {
   updatedAt: Date;
 }
 
-const ColumnSchema = new Schema<IColumn>(
+const ColumnSchema = new Schema<IColumnDoc>(
   {
     name: {
       type: String,
@@ -39,7 +39,7 @@ const ColumnSchema = new Schema<IColumn>(
 );
 
 export default mongoose.models.Column ||
-  mongoose.model<IColumn>("Column", ColumnSchema);
+  mongoose.model<IColumnDoc>("Column", ColumnSchema);
 
 // const ColumnModel: Model<IColumn> =
 //   (mongoose.models.Column as Model<IColumn>) ||
