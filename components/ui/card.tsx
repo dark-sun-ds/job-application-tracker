@@ -45,15 +45,10 @@ const CardDescription = ({
   return <p className={`${otherStyles}`}>{children}</p>;
 };
 
-const CardContent = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: TailwindClass;
-}) => {
-  const otherStyles = className || "";
-  return <div className={`px-6 ${otherStyles}`}>{children}</div>;
-};
+function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div data-slot="card-content" className={`px-6 ${className}`} {...props} />
+  );
+}
 
 export { Card, CardHeader, CardTitle, CardDescription, CardContent };

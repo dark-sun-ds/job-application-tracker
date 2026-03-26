@@ -9,7 +9,10 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
-import { deleteJobApplication, updateJobApplication } from "@/lib/actions/job-applications";
+import {
+  deleteJobApplication,
+  updateJobApplication,
+} from "@/lib/actions/job-applications";
 import { useState } from "react";
 import CreateJobApplicationDialog from "./create-job-application-dialog";
 import {
@@ -81,7 +84,9 @@ const JobApplicationCard = ({ job, columns }: JobApplicationProps) => {
         <CardContent className="p-4">
           <div className="flex items-start justify-between gap-2">
             <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-sm mb-1">{job.position}</h3>
+              <h3 className="font-semibold text-sm mb-1">
+                {job.position}
+              </h3>
               <p className="text-xs text-muted-foreground mb-2">
                 {job.company}
               </p>
