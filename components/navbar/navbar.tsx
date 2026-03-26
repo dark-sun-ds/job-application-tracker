@@ -72,7 +72,7 @@ async function NavbarComponent() {
                 href={ROUTES.SIGN_UP}
                 className="ml-4 text-lg font-medium text-primary hover:text-mist-700"
               >
-                <Button className="text-m">Sign Up</Button>
+                <Button className="text-m text-white hover:opacity-80">Sign Up</Button>
               </Link>
             </>
           )}
