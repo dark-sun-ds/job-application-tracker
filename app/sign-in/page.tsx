@@ -1,6 +1,6 @@
 "use client";
 
-import Button from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/const/routes";
 import { signIn } from "@/lib/auth/auth-client";
 import Link from "next/link";
@@ -83,7 +83,6 @@ const SignIn = () => {
           </div>
 
           <Button
-            variant="primary"
             disabled={loading}
             type="submit"
             className="w-full"
@@ -94,7 +93,10 @@ const SignIn = () => {
           <div className="mt-4 text-center">
             <p className="text-sm text-gray-600">
               Don't have an account?{" "}
-              <Link href={ROUTES.SIGN_UP} className="text-primary hover:underline">
+              <Link
+                href={ROUTES.SIGN_UP}
+                className="text-primary hover:underline"
+              >
                 Sign Up
               </Link>
             </p>

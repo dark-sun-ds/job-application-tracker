@@ -1,7 +1,12 @@
 "use client";
 
-import Button from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { ROUTES } from "@/const/routes";
 import { signUp } from "@/lib/auth/auth-client";
 import Link from "next/link";
@@ -100,18 +105,16 @@ const SignUp = () => {
             />
           </div>
 
-          <Button
-            variant="primary"
-            disabled={loading}
-            type="submit"
-            className="w-full"
-          >
+          <Button disabled={loading} type="submit" className="w-full">
             {loading ? "Creating account..." : "Sign Up"}
           </Button>
           <div className="mt-4 text-center">
             <p className="text-sm text-gray-600">
               Already have an account?{" "}
-              <Link href={ROUTES.SIGN_IN} className="text-primary hover:underline">
+              <Link
+                href={ROUTES.SIGN_IN}
+                className="text-primary hover:underline"
+              >
                 Sign In
               </Link>
             </p>
