@@ -32,6 +32,8 @@ async function Dashboard() {
   if (!session) redirect(ROUTES.SIGN_IN);
 
   const board = await getBoard(session.user.id);
+  console.log('dash');
+  
 
   return (
     board && (

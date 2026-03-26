@@ -20,6 +20,7 @@ import {
 import { Button } from "@base-ui/react";
 import CreateJobApplicationDialog from "./create-job-application-dialog";
 import JobApplicationCard from "./job-application-card";
+import { useBoard } from "@/lib/hooks/useBoards";
 
 type TKanbanBoard = {
   board: IBoard;
@@ -117,7 +118,9 @@ function SortableJobCard({
 }
 
 const KanbanBoard = ({ board, userId }: TKanbanBoard) => {
-  const columns = board.columns;
+  const { columns, moveJob } = useBoard(board);
+  console.log('Kanban');
+  
 
   const sortedColumns = columns.sort((a, b) => a.order - b.order) || [];
 
